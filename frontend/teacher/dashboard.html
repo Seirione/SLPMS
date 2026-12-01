@@ -30,6 +30,11 @@
     .member-list { list-style: none; padding: 0; margin: 10px 0 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
     .member-list li { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; padding: 8px 12px; border-radius: 6px; font-weight: 600; font-size: 14px; }
 
+    .scenario-banner { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #1d4ed8; padding: 12px 16px; border-radius: 8px; margin-bottom: 14px; }
+    .scenario-banner .scenario-tag { display: inline-block; background: #1d4ed8; color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; letter-spacing: 0.03em; }
+    .scenario-banner .scenario-title { font-size: 16px; font-weight: 700; color: #1e3a8a; margin: 2px 0; }
+    .scenario-banner .scenario-sub { font-size: 13.5px; color: #334155; margin: 0; }
+
     .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #0f172a; border: 1px solid #cbd5e1; margin-top: 10px; }
     .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
@@ -100,14 +105,19 @@
         </ul>
 
         <h3 style="margin-top: 20px;">Scenario Overview & Affected Stakeholders</h3>
+        <div class="scenario-banner">
+          <span class="scenario-tag">SCENARIO #07</span>
+          <div class="scenario-title">Digital Learning for Public Schools</div>
+          <p class="scenario-sub">A unified platform, including isolated communities</p>
+        </div>
         <p style="font-size: 14px;">
-          <strong>The Problem:</strong> Schools use a Student Learning Performance Monitoring System (SLPMS) to identify students who need extra academic support based on quiz scores and missed deadlines. However, strict automated rules can unfairly penalize students with weak home internet, force unnecessary campus commuting, invade student privacy, or overload teachers with appeals.
+          <strong>The Problem:</strong> Public schools use a unified Student Learning Performance Monitoring System (SLPMS) to identify students—including those in isolated communities—who need extra academic support based on quiz scores and missed deadlines. However, strict automated rules can unfairly penalize students with weak home internet, force unnecessary campus commuting, invade student privacy, or overload teachers with appeals.
         </p>
         <p style="font-size: 14px; margin-bottom: 0;">
           <strong>Affected Stakeholders:</strong>
-          <strong>(1) Students</strong> (especially rural or low-income learners who rely on offline modules or mobile data),
+          <strong>(1) Students</strong> (especially learners in isolated, rural, or low-income communities who rely on offline modules or unstable mobile data),
           <strong>(2) Teachers</strong> (who review appeals and deliver remedial tutoring),
-          <strong>(3) School Administrators</strong> (responsible for fair, transparent policies), and
+          <strong>(3) School Administrators</strong> (responsible for fair, transparent policies across public schools), and
           <strong>(4) The Local Environment</strong> (impacted by daily commuting emissions and printed paper waste).
         </p>
       </div>
@@ -128,6 +138,7 @@
           Direct link: <a href="https://www.youtube.com/watch?v=AaZAHWAk0Zs" target="_blank" rel="noopener">Watch on YouTube</a>
         </p>
       </div>
+    </div>
   </section>
 
   <!-- ========================================================= -->
@@ -415,10 +426,10 @@
     <h3 style="margin-top: 20px;">2. Declaration of AI Use</h3>
     <div style="background:#f8fafc; padding:14px; border-radius:6px; border:1px solid #e2e8f0; font-size: 13.5px;">
       <p style="margin-top: 0;">
-        <strong>AI Tools Used:</strong> Google Gemini (AI coding and writing assistant).
+        <strong>AI Tools Used:</strong> Google Gemini (AI design, coding, and writing assistant).
       </p>
       <p style="margin-bottom: 0;">
-        <strong>Tasks & Verification:</strong> Used to help structure the HTML/CSS layout, debug JavaScript/Express API integration, and refine plain-language descriptions of the ethical trade-offs. All policy weights, interaction rules, academic references, and database outputs were manually reviewed, tested against local and cloud environments, and verified by the group members.
+        <strong>Tasks & Verification:</strong> Design choices—including the webpage layout, UI components, color-coded consequence cards, and visual presentation of the ethical trade-offs—as well as HTML/CSS/JavaScript implementation and backend API debugging were assisted by Google Gemini. All policy weights, interaction rules, academic references, and live database outputs were manually reviewed, tested against local and cloud environments, and verified by the group members.
       </p>
     </div>
 
