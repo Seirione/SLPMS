@@ -4,71 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SLPMS - Ethical Policy Simulator & Classroom Tracker</title>
+  <link rel="stylesheet" href="./dashboard.css">
   <script src="../config/config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 24px; background: #f1f5f9; color: #0f172a; line-height: 1.6; }
-    .container { max-width: 1200px; margin: 0 auto; }
-
-    .header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #1e293b; color: #fff; padding: 20px 24px; border-radius: 10px; margin-bottom: 14px; }
-    .live-dot { display: inline-block; width: 10px; height: 10px; background: #22c55e; border-radius: 50%; margin-right: 6px; }
-
-    .page-nav { display: flex; flex-wrap: wrap; gap: 8px; background: #ffffff; padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 10px; z-index: 10; border: 1px solid #e2e8f0; }
-    .page-nav a { text-decoration: none; color: #1e293b; background: #f1f5f9; padding: 8px 14px; border-radius: 6px; font-size: 13.5px; font-weight: 600; transition: background 0.15s, color 0.15s; }
-    .page-nav a:hover { background: #2563eb; color: #ffffff; }
-
-    .page-section { scroll-margin-top: 76px; }
-    .page-badge { display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
-
-    .card { background: #fff; padding: 24px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    h1, h2, h3 { margin-top: 0; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
-    @media (max-width: 850px) { .grid-2 { grid-template-columns: 1fr; } }
-
-    .member-list { list-style: none; padding: 0; margin: 10px 0 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
-    .member-list li { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; padding: 8px 12px; border-radius: 6px; font-weight: 600; font-size: 14px; }
-
-    .scenario-banner { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #1d4ed8; padding: 12px 16px; border-radius: 8px; margin-bottom: 14px; }
-    .scenario-banner .scenario-tag { display: inline-block; background: #1d4ed8; color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; letter-spacing: 0.03em; }
-    .scenario-banner .scenario-title { font-size: 16px; font-weight: 700; color: #1e3a8a; margin: 2px 0; }
-    .scenario-banner .scenario-sub { font-size: 13.5px; color: #334155; margin: 0; }
-
-    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #0f172a; border: 1px solid #cbd5e1; margin-top: 10px; }
-    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-
-    input, select, button { padding: 9px; font-size: 14px; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; }
-    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: bold; }
-    button:hover { background: #1d4ed8; }
-
-    .decision-group { margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
-    .decision-group label { font-weight: bold; display: block; margin-bottom: 6px; color: #1e293b; }
-    .decision-desc { font-size: 13px; color: #475569; margin-top: 4px; }
-
-    .indicator-row { margin-bottom: 14px; }
-    .indicator-header { display: flex; justify-content: space-between; font-weight: bold; font-size: 14px; margin-bottom: 4px; }
-    .bar-bg { width: 100%; height: 16px; background: #e2e8f0; border-radius: 8px; overflow: hidden; }
-    .bar-fill { height: 100%; transition: width 0.3s ease, background-color 0.3s ease; }
-
-    .tradeoff-box { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 6px; margin-top: 14px; }
-    .interaction-tag { display: inline-block; background: #e0e7ff; color: #3730a3; font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; }
-
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-    th, td { border: 1px solid #cbd5e1; padding: 9px; text-align: left; vertical-align: top; }
-    th { background: #f1f5f9; }
-    .badge-danger { background: #fee2e2; color: #b91c1c; padding: 4px 8px; border-radius: 4px; font-weight: bold; display: inline-block; }
-    .badge-ok { background: #dcfce7; color: #15803d; padding: 4px 8px; border-radius: 4px; font-weight: bold; display: inline-block; }
-    .chart-box { position: relative; height: 260px; width: 100%; }
-  </style>
 </head>
 <body>
 <div class="container">
 
   <div class="header-bar">
     <div>
-      <h1 style="margin:0; font-size: 22px;">SLPMS: Student Support Policy Simulator</h1>
-      <div style="font-size: 13px; color: #cbd5e1;">Helping teachers decide fair rules for online and offline student support</div>
+      <h1 class="header-title">SLPMS: Student Support Policy Simulator</h1>
+      <div class="header-subtitle">Helping teachers decide fair rules for online and offline student support</div>
     </div>
     <div><span class="live-dot"></span><strong>Live Sync</strong> (3s)</div>
   </div>
@@ -92,7 +38,7 @@
     <div class="grid-2">
       <div>
         <h3>Group Name & Participating Members (Alphabetical)</h3>
-        <p style="font-size: 13.5px; color: #475569; margin-bottom: 6px;">
+        <p class="group-name-label">
           <strong>Group Name:</strong> SLPMS Ethics & Systems Team
         </p>
         <ul class="member-list">
@@ -104,16 +50,16 @@
           <li>6. Verona, Ederlyn S.</li>
         </ul>
 
-        <h3 style="margin-top: 20px;">Scenario Overview & Affected Stakeholders</h3>
+        <h3 class="mt-20">Scenario Overview & Affected Stakeholders</h3>
         <div class="scenario-banner">
           <span class="scenario-tag">SCENARIO #07</span>
           <div class="scenario-title">Digital Learning for Public Schools</div>
           <p class="scenario-sub">A unified platform, including isolated communities</p>
         </div>
-        <p style="font-size: 14px;">
+        <p class="body-sm">
           <strong>The Problem:</strong> Public schools use a unified Student Learning Performance Monitoring System (SLPMS) to identify students—including those in isolated communities—who need extra academic support based on quiz scores and missed deadlines. However, strict automated rules can unfairly penalize students with weak home internet, force unnecessary campus commuting, invade student privacy, or overload teachers with appeals.
         </p>
-        <p style="font-size: 14px; margin-bottom: 0;">
+        <p class="body-sm mb-0">
           <strong>Affected Stakeholders:</strong>
           <strong>(1) Students</strong> (especially learners in isolated, rural, or low-income communities who rely on offline modules or unstable mobile data),
           <strong>(2) Teachers</strong> (who review appeals and deliver remedial tutoring),
@@ -134,7 +80,7 @@
             allowfullscreen>
           </iframe>
         </div>
-        <p style="font-size: 13px; margin-top: 8px; color: #475569;">
+        <p class="video-link-note">
           Direct link: <a href="https://www.youtube.com/watch?v=AaZAHWAk0Zs" target="_blank" rel="noopener">Watch on YouTube</a>
         </p>
       </div>
@@ -149,11 +95,11 @@
     <div class="card">
       <span class="page-badge">Page 2 · Simulator</span>
       <h2>2A. School Policy Choices (5 Decisions)</h2>
-      <p style="font-size: 13px; color: #475569;">Change any rule below to see the trade-offs on the right:</p>
+      <p class="muted-sm">Change any rule below to see the trade-offs on the right:</p>
 
       <div class="decision-group">
         <label for="var_allocation">1. How Extra Tutoring Is Given Out</label>
-        <select id="var_allocation" onchange="runSimulator()">
+        <select id="var_allocation">
           <option value="equal">Equal Help (Every flagged student gets the exact same tutoring time)</option>
           <option value="need" selected>By Student Need (More help for low scores & poor internet access)</option>
           <option value="strict_punctuality">Strict Deadlines (Deduct points for any late submission)</option>
@@ -163,7 +109,7 @@
 
       <div class="decision-group">
         <label for="var_data">2. How Much Student Data We Track</label>
-        <select id="var_data" onchange="runSimulator()">
+        <select id="var_data">
           <option value="minimal" selected>Basic Only (Quiz scores and submission dates)</option>
           <option value="full_telemetry">Full Tracking (Typing speed, login times, device & location)</option>
         </select>
@@ -172,7 +118,7 @@
 
       <div class="decision-group">
         <label for="var_review">3. Can Students Appeal a Flag?</label>
-        <select id="var_review" onchange="runSimulator()">
+        <select id="var_review">
           <option value="none">No Appeals (The computer decision is final)</option>
           <option value="spot" selected>Random Checks (Teachers review 1 out of 5 flagged students)</option>
           <option value="every">Review Every Appeal (Teachers check every student request)</option>
@@ -182,7 +128,7 @@
 
       <div class="decision-group">
         <label for="var_explain">4. Showing Reasons to Students</label>
-        <select id="var_explain" onchange="runSimulator()">
+        <select id="var_explain">
           <option value="blackbox">Hidden Formula (Only says "Needs Extra Help")</option>
           <option value="published" selected>Clear Breakdown (Shows exact score & missed activity rules)</option>
         </select>
@@ -191,7 +137,7 @@
 
       <div class="decision-group">
         <label for="var_travel">5. How Students Submit Work (Online vs. Commuting)</label>
-        <select id="var_travel" onchange="runSimulator()">
+        <select id="var_travel">
           <option value="online_first" selected>Online Submission First (Submit from home; offline only if no signal)</option>
           <option value="hybrid_weekly">Weekly Campus Drop-Off (Students travel once a week for paper checks)</option>
           <option value="campus_only">In-Person Campus Only (Everyone must commute to submit on paper)</option>
@@ -204,7 +150,7 @@
     <div class="card">
       <span class="page-badge">Consequence Dashboard</span>
       <h2>2B. Policy Results (0–100 Score)</h2>
-      <p style="font-size: 13px; color: #475569;">Every score starts at <strong>50</strong>. Improving one score often lowers another.</p>
+      <p class="muted-sm">Every score starts at <strong>50</strong>. Improving one score often lowers another.</p>
 
       <div class="indicator-row">
         <div class="indicator-header">
@@ -248,7 +194,7 @@
 
       <div class="tradeoff-box">
         <strong>Why These Scores Changed (Ethical Trade-Offs):</strong>
-        <ul id="tradeoffList" style="margin: 8px 0 0 18px; padding: 0; font-size: 13px;"></ul>
+        <ul id="tradeoffList" class="tradeoff-list"></ul>
       </div>
     </div>
   </section>
@@ -258,34 +204,34 @@
   <!-- ========================================================= -->
   <section id="page2b-tracker" class="page-section card">
     <h2>Live Classroom Activity & Student Support Tracker</h2>
-    <form id="activityForm" class="grid-form" style="margin-bottom: 14px;">
+    <form id="activityForm" class="grid-form mb-14">
       <div>
-        <label>Activity Title</label>
+        <label for="title">Activity Title</label>
         <input type="text" id="title" placeholder="e.g. Quiz 1: Ethics" required>
       </div>
       <div>
-        <label>Max Score</label>
+        <label for="max_score">Max Score</label>
         <input type="number" id="max_score" value="100" required>
       </div>
       <div>
-        <label>Deadline</label>
+        <label for="deadline">Deadline</label>
         <input type="datetime-local" id="deadline" required>
       </div>
       <div>
-        <label>Penalty Pts / Miss</label>
+        <label for="penalty_per_miss">Penalty Pts / Miss</label>
         <input type="number" id="penalty_per_miss" value="5" required>
       </div>
       <div>
-        <label>Max Allowed Misses</label>
+        <label for="max_allowed_misses">Max Allowed Misses</label>
         <input type="number" id="max_allowed_misses" value="2" required>
       </div>
-      <div style="display:flex; align-items:flex-end;">
+      <div class="form-btn-wrap">
         <button type="submit">+ Publish Activity</button>
       </div>
     </form>
-    <p id="actMsg" style="font-weight:bold;"></p>
+    <p id="actMsg" class="act-msg"></p>
 
-    <div class="grid-2" style="margin-top: 16px;">
+    <div class="grid-2 mt-16">
       <div>
         <h3>Students Needing Extra Learning Support</h3>
         <div class="chart-box">
@@ -294,7 +240,7 @@
       </div>
       <div>
         <h3>Student Submissions (1 Submission Per Activity)</h3>
-        <p id="ruleSummary" style="font-size: 13px; font-weight: bold; color: #334155;"></p>
+        <p id="ruleSummary" class="rule-summary"></p>
         <table>
           <thead>
             <tr>
@@ -318,7 +264,7 @@
   <section id="page3-model" class="page-section card">
     <span class="page-badge">Page 3 · How the Model Works</span>
     <h2>Rules, Justifications, Assumptions & Limitations</h2>
-    <p style="font-size: 13px; color: #475569;">
+    <p class="muted-sm">
       <em>Note: These point values are illustrative weights designed to highlight ethical trade-offs—not empirical measurements. Every indicator starts at 50 and is clamped between 0 and 100.</em>
     </p>
 
@@ -377,8 +323,8 @@
       </tbody>
     </table>
 
-    <h3 style="margin-top: 18px;">5 Cross-Variable Interactions & Ethical Justifications</h3>
-    <ul style="font-size: 14px;">
+    <h3 class="mt-18">5 Cross-Variable Interactions & Ethical Justifications</h3>
+    <ul class="body-sm">
       <li><span class="interaction-tag">Rule 1 (Tutoring × Data)</span> <strong>Full Tracking adds +15 Fairness ONLY when Tutoring is "By Need":</strong> Connection and engagement logs help teachers distinguish struggling learners with weak Wi-Fi from disengaged students. Under strict deadlines, extra tracking becomes surveillance without support (Selwyn, 2019).</li>
       <li><span class="interaction-tag">Rule 2 (Appeals × Reasons)</span> <strong>Reviewing Every Appeal adds +10 Trust ONLY when Reasons are Clear:</strong> Human review only creates procedural justice when students and teachers can inspect the exact score and deadline rules behind a flag (Selbst et al., 2019).</li>
       <li><span class="interaction-tag">Rule 3 (Appeals × Tutoring)</span> <strong>Reviewing Every Appeal drops Teacher Workload by an extra -15 under Strict Deadlines:</strong> Strict punctuality penalties generate high volumes of appeals after power or signal outages, causing teacher burnout (ACM Code of Ethics §1.2).</li>
@@ -386,18 +332,18 @@
       <li><span class="interaction-tag">Rule 5 (Travel × Tutoring)</span> <strong>Online Submission First loses -15 Fairness under Strict Deadlines:</strong> Requiring digital submission while enforcing strict late penalties disproportionately harms rural or low-income students lacking stable home connectivity (UNESCO, 2021).</li>
     </ul>
 
-    <div class="grid-2" style="margin-top: 14px;">
-      <div style="background:#f8fafc; padding:12px; border-radius:6px; border:1px solid #e2e8f0;">
+    <div class="grid-2 mt-14">
+      <div class="info-box">
         <strong>Model-Wide Assumptions</strong>
-        <ul style="font-size: 13px; margin-bottom:0;">
+        <ul class="info-list">
           <li>Submitting online from home reduces daily public-transit commuting, saving fuel and printed paper.</li>
           <li>Students have unequal home internet access, so flexible offline/online options improve equity.</li>
           <li>Teacher working hours are finite; manual paper grading and appeal reviews directly reduce instruction time.</li>
         </ul>
       </div>
-      <div style="background:#f8fafc; padding:12px; border-radius:6px; border:1px solid #e2e8f0;">
+      <div class="info-box">
         <strong>Model-Wide Limitations</strong>
-        <ul style="font-size: 13px; margin-bottom:0;">
+        <ul class="info-list">
           <li>The 0–100 scores represent relative value trade-offs, not literal liters of fuel or exact final grades.</li>
           <li>The travel indicator does not separate students living within walking distance of campus.</li>
           <li>School staffing levels and IT infrastructure budgets are assumed constant throughout the term.</li>
@@ -414,7 +360,7 @@
     <h2>References, Declaration of AI Use & Team Contributions</h2>
 
     <h3>1. Credible References</h3>
-    <ol style="font-size: 13.5px; color: #334155;">
+    <ol class="ref-list">
       <li><strong>ACM Code of Ethics and Professional Conduct (2018):</strong> Rules 1.1 (Contribute to society and human well-being), 1.4 (Be fair and take action not to discriminate), and 1.6 (Respect privacy).</li>
       <li><strong>Republic Act No. 10173 (Philippine Data Privacy Act of 2012):</strong> Section 11 — General Data Privacy Principles (transparency, legitimate purpose, and proportionality).</li>
       <li><strong>UNESCO (2021):</strong> <em>Recommendation on the Ethics of Artificial Intelligence</em> — Environmental sustainability, human oversight, and fairness for underserved learners.</li>
@@ -423,17 +369,17 @@
       <li><strong>Caird, S., Lane, A., Swithenby, E., Roy, R., & Potter, S. (2015):</strong> Design of higher education courses and the carbon impacts of student travel. <em>International Journal of Sustainability in Higher Education</em>, 16(1), 89–106.</li>
     </ol>
 
-    <h3 style="margin-top: 20px;">2. Declaration of AI Use</h3>
-    <div style="background:#f8fafc; padding:14px; border-radius:6px; border:1px solid #e2e8f0; font-size: 13.5px;">
-      <p style="margin-top: 0;">
+    <h3 class="mt-20">2. Declaration of AI Use</h3>
+    <div class="ai-box">
+      <p class="mt-0">
         <strong>AI Tools Used:</strong> Google Gemini (AI design, coding, and writing assistant).
       </p>
-      <p style="margin-bottom: 0;">
+      <p class="mb-0">
         <strong>Tasks & Verification:</strong> Design choices—including the webpage layout, UI components, color-coded consequence cards, and visual presentation of the ethical trade-offs—as well as HTML/CSS/JavaScript implementation and backend API debugging were assisted by Google Gemini. All policy weights, interaction rules, academic references, and live database outputs were manually reviewed, tested against local and cloud environments, and verified by the group members.
       </p>
     </div>
 
-    <h3 style="margin-top: 20px;">3. Who Did What (Roles and Contributions)</h3>
+    <h3 class="mt-20">3. Who Did What (Roles and Contributions)</h3>
     <table>
       <thead>
         <tr>
@@ -493,234 +439,6 @@
 
 </div>
 
-<script>
-  const clamp = (num) => Math.max(0, Math.min(100, num));
-
-  function updateBar(id, value) {
-    document.getElementById('val_' + id).innerText = value + ' / 100';
-    const bar = document.getElementById('bar_' + id);
-    bar.style.width = value + '%';
-    bar.style.backgroundColor = value >= 70 ? '#16a34a' : value >= 45 ? '#f59e0b' : '#dc2626';
-  }
-
-  function runSimulator() {
-    const alloc = document.getElementById('var_allocation').value;
-    const data = document.getElementById('var_data').value;
-    const review = document.getElementById('var_review').value;
-    const explain = document.getElementById('var_explain').value;
-    const travel = document.getElementById('var_travel').value;
-
-    let equity = 50;
-    let governance = 50;
-    let sustainability = 50;
-    let privacy = 50;
-    let wellbeing = 50;
-    const notes = [];
-
-    // 1. Tutoring Allocation
-    if (alloc === 'equal') {
-      equity += 10; wellbeing += 5;
-      notes.push('Equal Tutoring treats all flagged students the same (+10 Fairness) and is easy to schedule (+5 Teacher Workload).');
-    } else if (alloc === 'need') {
-      equity += 15; governance += 5; wellbeing -= 5;
-      notes.push('By Student Need gives extra help to struggling and offline students (+15 Fairness) but takes more teacher planning (-5 Workload).');
-    } else if (alloc === 'strict_punctuality') {
-      equity -= 20; governance -= 5;
-      notes.push('Strict Deadlines punish students who lose internet or power (-20 Fairness).');
-    }
-
-    // 2. Data Tracked + Rule 1 + Rule 4
-    if (data === 'minimal') {
-      sustainability += 5; privacy += 25; wellbeing += 5;
-      notes.push('Basic Data Only protects student privacy (+25 Privacy) and keeps teacher reports simple (+5 Workload).');
-    } else {
-      sustainability -= 5; privacy -= 25; wellbeing -= 10;
-      if (alloc === 'need') {
-        equity += 15;
-        notes.push('[Rule 1 Active] Full Tracking helps spot who needs extra help (+15 Fairness), but lowers Privacy (-25).');
-      } else {
-        notes.push('Full Tracking watches every click (-25 Privacy) without helping struggling students.');
-      }
-      if (explain === 'blackbox') {
-        privacy -= 15;
-        notes.push('[Rule 4 Active] Tracking everything while hiding the grading rules hurts student privacy even more (-15 extra Privacy).');
-      }
-    }
-
-    // 3. Appeals + Rule 2 + Rule 3
-    if (review === 'none') {
-      equity -= 10; governance -= 20; wellbeing += 15;
-      notes.push('No Appeals saves teachers time (+15 Workload), but computer mistakes cannot be fixed (-20 Trust).');
-    } else if (review === 'spot') {
-      equity += 5; governance += 10;
-      notes.push('Random Checks catch major errors (+10 Trust) without overwhelming teachers.');
-    } else if (review === 'every') {
-      equity += 10; governance += 20; privacy -= 5; wellbeing -= 15;
-      if (explain === 'published') {
-        governance += 10;
-        notes.push('[Rule 2 Active] Clear Reasons make every appeal fair and easy to verify (+10 extra Trust).');
-      }
-      if (alloc === 'strict_punctuality') {
-        wellbeing -= 15;
-        notes.push('[Rule 3 Active] Strict deadlines create a flood of student appeals, exhausting teachers (-15 extra Workload).');
-      } else {
-        notes.push('Reviewing Every Appeal protects students (+10 Fairness) but adds heavy grading work for teachers (-15 Workload).');
-      }
-    }
-
-    // 4. Explanations
-    if (explain === 'blackbox') {
-      equity -= 10; governance -= 15; privacy -= 5; wellbeing += 5;
-    } else {
-      equity += 10; governance += 20; privacy += 5; wellbeing -= 5;
-    }
-
-    // 5. Student Submission & Travel Mode + Rule 5
-    if (travel === 'online_first') {
-      equity += 5; sustainability += 25; wellbeing += 10;
-      notes.push('Online Submission First cuts student jeepney/bus trips and paper waste (+25 Sustainability) and speeds up checking (+10 Workload).');
-      if (alloc === 'strict_punctuality') {
-        equity -= 15;
-        notes.push('[Rule 5 Active] Requiring online submission with strict late penalties hurts students with weak home signal (-15 Fairness).');
-      }
-    } else if (travel === 'hybrid_weekly') {
-      equity += 10;
-      notes.push('Weekly Campus Drop-Off gives offline students a fair way to submit (+10 Fairness) with moderate travel.');
-    } else if (travel === 'campus_only') {
-      equity -= 15; governance += 5; sustainability -= 25; privacy += 5; wellbeing -= 15;
-      notes.push('In-Person Campus Only forces every student to commute and print paper (-25 Sustainability) and burdens rural students (-15 Fairness).');
-    }
-
-    updateBar('equity', clamp(equity));
-    updateBar('governance', clamp(governance));
-    updateBar('sustainability', clamp(sustainability));
-    updateBar('privacy', clamp(privacy));
-    updateBar('wellbeing', clamp(wellbeing));
-
-    document.getElementById('tradeoffList').innerHTML = notes.map(n => `<li>${n}</li>`).join('');
-  }
-
-  // --- LIVE MYSQL CLASSROOM TRACKING ---
-  let supportChart = null;
-  const apiBase = (typeof CONFIG !== 'undefined' && CONFIG.API_BASE_URL)
-    ? CONFIG.API_BASE_URL
-    : 'http://localhost:3007/api';
-
-  document.getElementById('activityForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const msgEl = document.getElementById('actMsg');
-
-    const payload = {
-      title: document.getElementById('title').value.trim(),
-      max_score: Number(document.getElementById('max_score').value),
-      deadline: document.getElementById('deadline').value,
-      penalty_per_miss: Number(document.getElementById('penalty_per_miss').value),
-      max_allowed_misses: Number(document.getElementById('max_allowed_misses').value)
-    };
-
-    try {
-      const res = await fetch(`${apiBase}/activities`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      msgEl.innerText = data.message || ('Error: ' + data.error);
-      msgEl.style.color = res.ok ? '#15803d' : '#b91c1c';
-
-      if (res.ok) {
-        e.target.reset();
-        document.getElementById('max_score').value = 100;
-        document.getElementById('penalty_per_miss').value = 5;
-        document.getElementById('max_allowed_misses').value = 2;
-        loadTracking();
-      }
-    } catch (err) {
-      msgEl.innerText = 'Network error: Unable to reach backend server.';
-      msgEl.style.color = '#b91c1c';
-    }
-  });
-
-  function updateChart(students) {
-    if (typeof Chart === 'undefined') return;
-    const ctx = document.getElementById('supportChart').getContext('2d');
-    const labels = students.map(s => s.student_name);
-    const scores = students.map(s => s.percentage);
-    const colors = students.map(s => s.needs_support ? '#ef4444' : '#22c55e');
-
-    if (supportChart) {
-      supportChart.data.labels = labels;
-      supportChart.data.datasets[0].data = scores;
-      supportChart.data.datasets[0].backgroundColor = colors;
-      supportChart.update('none');
-      return;
-    }
-
-    supportChart = new Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels,
-        datasets: [{ label: 'Net Score (%)', data: scores, backgroundColor: colors, borderRadius: 6 }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: { y: { beginAtZero: true, max: 100 } },
-        plugins: { legend: { display: false } }
-      }
-    });
-  }
-
-  async function loadTracking() {
-    try {
-      const res = await fetch(`${apiBase}/tracking`);
-      const data = await res.json();
-
-      if (!res.ok || !data.rules) {
-        document.getElementById('ruleSummary').innerText =
-          `Server notice: ${data.error || 'Waiting for backend response...'}`;
-        return;
-      }
-
-      const students = data.students || [];
-
-      document.getElementById('ruleSummary').innerText =
-        `Activities: ${data.total_activities} | Penalty: -${data.rules.penalty_per_miss} pts/miss | Max Misses: ${data.rules.max_allowed_misses}`;
-
-      updateChart(students);
-
-      if (students.length === 0) {
-        document.getElementById('trackingBody').innerHTML = `
-          <tr>
-            <td colspan="6" style="text-align:center; color:#64748b;">No student submissions recorded yet.</td>
-          </tr>
-        `;
-        return;
-      }
-
-      document.getElementById('trackingBody').innerHTML = students.map(s => `
-        <tr>
-          <td><strong>${s.student_name}</strong></td>
-          <td>${s.completed}</td>
-          <td>${s.misses}</td>
-          <td><strong>${s.net_score} (${s.percentage}%)</strong></td>
-          <td>${s.preferred_mode}</td>
-          <td>
-            <span class="${s.needs_support ? 'badge-danger' : 'badge-ok'}">
-              ${s.needs_support ? 'NEEDS SUPPORT' : 'ON TRACK'}
-            </span>
-          </td>
-        </tr>
-      `).join('');
-    } catch (err) {
-      document.getElementById('ruleSummary').innerText =
-        'Offline / Demo Mode: Start backend server to sync live student submissions.';
-    }
-  }
-
-  runSimulator();
-  loadTracking();
-  setInterval(loadTracking, 3000);
-</script>
+<script src="./dashboard.js"></script>
 </body>
 </html>
